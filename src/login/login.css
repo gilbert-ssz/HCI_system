@@ -1,0 +1,690 @@
+:root {
+  --cream: #f8fefc;
+  --paper: #ffffff;
+  --panel: #074d5a;
+  --panel-dark: #082f3e;
+  --coral: #ff7f66;
+  --coral-deep: #f05d5e;
+  --gold: #83d8d0;
+  --gold-soft: #d6fff8;
+  --sea-ink: #12343b;
+  --sea-muted: #5f7f84;
+  --line: rgba(15, 159, 166, 0.2);
+  --muted: #77979c;
+  --shadow: 0 18px 45px rgba(18, 78, 92, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100dvh;
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--cream);
+}
+
+body {
+  font-family: 'Outfit', system-ui, sans-serif;
+  color: var(--sea-ink);
+  background:
+    linear-gradient(rgba(2, 23, 29, 0.74), rgba(2, 23, 29, 0.68)),
+    url('/house-landscape-pool-relaxation-garden.jpg') center / cover fixed;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.navbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  height: 66px;
+  padding: 0 32px;
+  background: rgba(248, 254, 252, 0.94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(18px);
+}
+
+.navbar-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 24px;
+}
+
+.navbar-brand {
+  position: relative;
+  display: grid;
+  grid-template-columns: 38px auto;
+  align-items: center;
+  column-gap: 10px;
+  min-width: 210px;
+  color: var(--sea-ink);
+  text-decoration: none;
+}
+
+.navbar-logo {
+  grid-row: span 2;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background:
+    linear-gradient(rgba(131, 216, 208, 0.12), rgba(131, 216, 208, 0.12)),
+    url('/OIP-removebg-preview.png') center / cover;
+  box-shadow: 0 0 0 1px rgba(15, 159, 166, 0.18);
+}
+
+.navbar-title {
+  color: var(--sea-ink);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.navbar-brand::after {
+  content: 'EST. 2024';
+  grid-column: 2;
+  color: var(--coral);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  line-height: 1;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 26px;
+}
+
+.nav-link {
+  color: #24545e;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--coral);
+  transform: translateY(-1px);
+}
+
+.nav-login {
+  padding: 8px 18px;
+  color: #fff !important;
+  background: linear-gradient(135deg, var(--coral), var(--coral-deep));
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.nav-login:hover,
+.nav-login.active {
+  background: var(--coral-deep);
+  box-shadow: 0 8px 18px rgba(240, 93, 94, 0.22);
+}
+
+.page {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(340px, 25vw, 420px) minmax(0, 1fr);
+  min-height: 100dvh;
+  padding-top: 66px;
+  overflow: hidden auto;
+  background:
+    linear-gradient(rgba(2, 23, 29, 0.68), rgba(2, 23, 29, 0.58)),
+    url('/house-landscape-pool-relaxation-garden.jpg') center / cover fixed;
+}
+
+.bg-orbs,
+.grid-overlay,
+.deco-line,
+.vertical-text,
+.stats-row,
+.marquee-wrap {
+  display: none;
+}
+
+.left-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 66px);
+  padding: 38px clamp(34px, 3vw, 48px) 44px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(8, 47, 62, 0.86) 0%, rgba(7, 77, 90, 0.82) 100%);
+  backdrop-filter: blur(8px);
+  color: #f8fefc;
+}
+
+.left-panel::before {
+  content: '';
+  position: absolute;
+  top: -112px;
+  right: -72px;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: rgba(217, 177, 94, 0.08);
+}
+
+.brand-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: min(100%, 280px);
+  margin: 82px 0 30px;
+  padding: 10px 16px;
+  color: var(--gold);
+  background: rgba(217, 177, 94, 0.12);
+  border: 1px solid rgba(217, 177, 94, 0.32);
+  border-radius: 999px;
+}
+
+.brand-badge::before {
+  content: 'Magallanes';
+  position: absolute;
+  left: 52px;
+  bottom: 68px;
+  color: #f8fefc;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.brand-badge::after {
+  content: 'GUEST PORTAL';
+  position: absolute;
+  left: 52px;
+  bottom: 52px;
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 12px rgba(217, 177, 94, 0.8);
+}
+
+.badge-text {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.hero-text {
+  position: relative;
+  animation: fadeUp 0.55s ease both;
+}
+
+.hero-text::before {
+  content: '';
+  position: absolute;
+  top: -145px;
+  left: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  background:
+    linear-gradient(rgba(217, 177, 94, 0.12), rgba(217, 177, 94, 0.12)),
+    url('/OIP-removebg-preview.png') center / cover;
+  box-shadow: 0 0 0 1px rgba(217, 177, 94, 0.28);
+}
+
+.hero-eyebrow {
+  margin: 0 0 28px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.46em;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  margin: 0 0 16px;
+  color: #f8fefc;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(48px, 4.8vw, 64px);
+  font-weight: 300;
+  line-height: 0.95;
+}
+
+.hero-title em {
+  display: inline-block;
+  color: #b9fff6;
+  font-style: italic;
+}
+
+.hero-desc {
+  max-width: 295px;
+  margin: 0 0 34px;
+  color: rgba(248, 254, 252, 0.76);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+.feature-list {
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.feature-list span {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 11px 18px;
+  color: rgba(248, 254, 252, 0.76);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.feature-list span::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin-right: 12px;
+  border-radius: 2px;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(217, 177, 94, 0.14);
+}
+
+.right-panel {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  min-height: calc(100dvh - 66px);
+  padding: 40px clamp(22px, 7vw, 90px) 64px;
+  background: rgba(2, 23, 29, 0.18);
+  backdrop-filter: blur(4px);
+}
+
+.login-card {
+  width: min(100%, 400px);
+  margin-top: 0;
+  padding: 32px 32px 36px;
+  background: rgba(248, 254, 252, 0.9);
+  border: 1px solid rgba(15, 159, 166, 0.22);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  animation: fadeUp 0.55s ease 0.08s both;
+}
+
+.card-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: auto;
+  margin: 0 0 26px;
+  padding: 0;
+  text-align: center;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.logo-mark {
+  width: 56px;
+  height: 56px;
+  margin: 2px 0 18px;
+  border-radius: 13px;
+  background:
+    linear-gradient(rgba(131, 216, 208, 0.12), rgba(131, 216, 208, 0.12)),
+    url('/OIP-removebg-preview.png') center / cover;
+  box-shadow: 0 0 0 1px rgba(15, 159, 166, 0.18);
+}
+
+.card-title {
+  margin: 0 0 4px;
+  color: var(--sea-ink);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.card-subtitle {
+  margin: 0;
+  color: var(--sea-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.role-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 0 0 24px;
+  padding: 5px;
+  background: #e9faf6;
+  border: 1px solid rgba(15, 159, 166, 0.22);
+  border-radius: 10px;
+}
+
+.role-btn {
+  min-width: 0;
+  padding: 10px 12px;
+  color: #5f7f84;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.role-btn.active {
+  color: #fff;
+  background: linear-gradient(135deg, #0f9fa6, #83d8d0);
+  box-shadow: 0 6px 14px rgba(15, 159, 166, 0.22);
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 7px;
+  color: #087b86;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.input-wrap {
+  position: relative;
+}
+
+.form-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  color: var(--sea-ink);
+  background: var(--paper);
+  border: 1px solid rgba(15, 159, 166, 0.24);
+  border-radius: 8px;
+  outline: none;
+  font: inherit;
+  font-size: 13px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.form-input::placeholder {
+  color: #91afb3;
+}
+
+.form-input:focus {
+  background: #fff;
+  border-color: var(--coral);
+  box-shadow: 0 0 0 3px rgba(15, 159, 166, 0.13);
+}
+
+.input-icon {
+  display: none;
+}
+
+.form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 4px 0 22px;
+}
+
+.remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--sea-muted);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.remember input[type='checkbox'] {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  accent-color: var(--coral);
+}
+
+.forgot-link,
+.signup-row a {
+  color: var(--coral);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.forgot-link:hover,
+.signup-row a:hover {
+  text-decoration: underline;
+}
+
+.signin-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 43px;
+  margin: 0 0 22px;
+  color: #fff;
+  background: linear-gradient(135deg, #0f9fa6, #ff7f66);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 0 12px 22px rgba(15, 159, 166, 0.22);
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.signin-btn span {
+  display: none;
+}
+
+.signin-btn:hover {
+  background: var(--coral-deep);
+  transform: translateY(-1px);
+  box-shadow: 0 15px 26px rgba(240, 93, 94, 0.25);
+}
+
+.signin-btn:disabled {
+  opacity: 0.68;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.error-message {
+  margin: -8px 0 16px;
+  color: #ad241c;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.success-message {
+  margin: -8px 0 18px;
+  padding: 10px 12px;
+  color: #3f6b36;
+  background: #edf7e9;
+  border: 1px solid #cfe5c8;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 22px;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(15, 159, 166, 0.18);
+}
+
+.divider span {
+  color: #77979c;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.signup-row {
+  margin: 0;
+  color: var(--sea-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.signup-row a {
+  margin-left: 6px;
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    height: auto;
+    min-height: 66px;
+    padding: 12px 18px;
+  }
+
+  .navbar-content {
+    align-items: flex-start;
+  }
+
+  .navbar-brand {
+    min-width: 0;
+  }
+
+  .navbar-links {
+    gap: 12px;
+  }
+
+  .page {
+    grid-template-columns: 1fr;
+    padding-top: 78px;
+  }
+
+  .left-panel {
+    min-height: auto;
+    padding: 34px 24px;
+  }
+
+  .brand-badge {
+    margin-top: 78px;
+  }
+
+  .hero-desc {
+    max-width: 460px;
+  }
+
+  .right-panel {
+    min-height: auto;
+    padding: 32px 20px 56px;
+  }
+}
+
+@media (max-width: 560px) {
+  .navbar-content {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .navbar-links {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .page {
+    padding-top: 126px;
+  }
+
+  .brand-badge::before,
+  .brand-badge::after,
+  .hero-text::before {
+    display: none;
+  }
+
+  .brand-badge {
+    margin-top: 0;
+  }
+
+  .login-card {
+    padding: 26px 20px 30px;
+  }
+
+  .form-options {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

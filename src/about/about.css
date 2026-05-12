@@ -1,0 +1,799 @@
+@import '../register/register.css';
+
+.about-navbar {
+  background: rgba(248, 254, 252, 0.94);
+  border-bottom: 1px solid rgba(15, 159, 166, 0.18);
+  box-shadow: 0 10px 34px rgba(18, 78, 92, 0.08);
+}
+
+.about-navbar .nav-link {
+  color: #24545e;
+}
+
+.about-navbar .nav-link:hover {
+  color: #0f9fa6;
+}
+
+.about-shell {
+  --sea-ink: #12343b;
+  --sea-muted: #5f7f84;
+  --lagoon: #0f9fa6;
+  --lagoon-deep: #087b86;
+  --aqua: #83d8d0;
+  --foam: #f8fefc;
+  --sand: #fff3df;
+  --coral: #ff7f66;
+  --coral-deep: #f05d5e;
+  --sea-line: rgba(15, 159, 166, 0.18);
+  --sea-shadow: 0 28px 70px rgba(18, 78, 92, 0.14);
+
+  display: block;
+  min-height: 100dvh;
+  padding-top: 66px;
+  padding-inline: 0;
+  overflow: hidden auto;
+  background:
+    linear-gradient(rgba(2, 23, 29, 0.7), rgba(2, 23, 29, 0.62)),
+    url('/house-landscape-pool-relaxation-garden.jpg') center / cover fixed;
+  color: var(--sea-ink);
+}
+
+.about-checking {
+  min-height: calc(100dvh - 66px);
+  display: grid;
+  place-items: center;
+  color: rgba(248, 254, 252, 0.78);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+}
+
+.about-navbar .landing-signout {
+  min-height: 38px;
+  padding: 9px 18px;
+  color: #fff;
+  background: linear-gradient(135deg, #ff8a68, #f05d5e);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 0 12px 26px rgba(240, 93, 94, 0.28);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.about-navbar .landing-signout:hover,
+.about-navbar .landing-signout:focus-visible {
+  background: linear-gradient(135deg, #f05d5e, #d9465c);
+  box-shadow: 0 16px 32px rgba(240, 93, 94, 0.36);
+  transform: translateY(-1px);
+}
+
+.about-page-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: calc(100dvh - 66px);
+  padding: clamp(36px, 6vw, 72px) clamp(18px, 4vw, 48px) 0;
+  text-align: center;
+}
+
+.about-page-wrap::before {
+  content: 'MAGALLANES';
+  position: absolute;
+  top: 190px;
+  left: 50%;
+  color: rgba(15, 159, 166, 0.055);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(64px, 13vw, 180px);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.about-hero,
+.about-stats-section,
+.about-main-content,
+.about-timeline,
+.about-footer {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1120px);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.about-hero {
+  display: flex;
+  justify-content: center;
+  padding: 0 0 clamp(34px, 5vw, 58px);
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.hero-logo {
+  width: 92px;
+  height: 92px;
+  margin-bottom: 22px;
+  padding: 9px;
+  background: rgba(248, 254, 252, 0.82);
+  border: 1px solid rgba(15, 159, 166, 0.24);
+  border-radius: 30px;
+  box-shadow: 0 18px 42px rgba(18, 78, 92, 0.12);
+}
+
+.logo-mark-hero {
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  background:
+    linear-gradient(rgba(131, 216, 208, 0.12), rgba(255, 127, 102, 0.1)),
+    url('/OIP-removebg-preview.png') center / cover;
+}
+
+.about-page-wrap .hero-eyebrow,
+.section-label {
+  margin: 0 0 12px;
+  color: #b9fff6;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+.about-main-title {
+  margin: 0;
+  color: #f8fefc;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(44px, 7vw, 84px);
+  font-weight: 600;
+  line-height: 0.95;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.42);
+}
+
+.about-main-subtitle {
+  margin: 12px 0 0;
+  color: #b9fff6;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(21px, 3vw, 31px);
+  font-style: italic;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.38);
+}
+
+.hero-ornament {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.hero-ornament span {
+  display: block;
+  width: 72px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(15, 159, 166, 0.45));
+}
+
+.hero-ornament span:last-child {
+  background: linear-gradient(90deg, rgba(15, 159, 166, 0.45), transparent);
+}
+
+.hero-ornament em {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--lagoon), var(--coral));
+  border-radius: 50%;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.about-main-desc {
+  max-width: 670px;
+  margin: 0 auto;
+  color: rgba(248, 254, 252, 0.9);
+  font-size: 15px;
+  line-height: 1.85;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.38);
+}
+
+.about-stats-section,
+.about-main-content,
+.about-timeline {
+  padding-bottom: clamp(34px, 5vw, 60px);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  width: min(100%, 960px);
+  margin: 24px auto 0;
+  justify-content: center;
+}
+
+.stat-box,
+.content-section,
+.benefit-card,
+.value-card {
+  background: rgba(248, 254, 252, 0.82);
+  border: 1px solid var(--sea-line);
+  box-shadow: 0 14px 38px rgba(18, 78, 92, 0.08);
+}
+
+.stat-box {
+  padding: 28px 18px;
+  border-radius: 24px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.stat-box:hover {
+  border-color: rgba(255, 127, 102, 0.42);
+  box-shadow: 0 18px 48px rgba(18, 78, 92, 0.13);
+  transform: translateY(-4px);
+}
+
+.stat-box h3 {
+  margin: 0 0 6px;
+  color: var(--lagoon-deep);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(34px, 5vw, 48px);
+  line-height: 1;
+}
+
+.stat-box p {
+  margin: 0;
+  color: var(--sea-muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.content-wrapper {
+  display: grid;
+  gap: 18px;
+  width: min(100%, 960px);
+  margin: 0 auto;
+  justify-items: center;
+}
+
+.content-section {
+  width: 100%;
+  padding: clamp(26px, 4vw, 42px);
+  border-radius: 28px;
+  text-align: center;
+}
+
+.story-card,
+.sustainability-card {
+  background:
+    linear-gradient(135deg, rgba(248, 254, 252, 0.95), rgba(238, 250, 247, 0.95)),
+    linear-gradient(180deg, transparent, rgba(255, 243, 223, 0.48));
+}
+
+.mission-card {
+  background:
+    linear-gradient(135deg, rgba(248, 254, 252, 0.98), rgba(238, 250, 247, 0.97)),
+    linear-gradient(180deg, transparent, rgba(131, 216, 208, 0.28));
+  border-color: rgba(15, 159, 166, 0.26);
+  box-shadow: 0 18px 46px rgba(18, 78, 92, 0.14);
+}
+
+.mission-card p {
+  color: #385f66;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.content-section h2 {
+  margin: 0 0 16px;
+  color: var(--sea-ink);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(27px, 4vw, 38px);
+  font-weight: 600;
+  text-shadow: none;
+}
+
+.content-section p {
+  max-width: 760px;
+  margin: 0 auto 14px;
+  color: var(--sea-muted);
+  font-size: 14px;
+  line-height: 1.85;
+  text-shadow: none;
+}
+
+.content-section p:last-child {
+  margin-bottom: 0;
+}
+
+.pull-quote {
+  max-width: 760px;
+  margin: 22px auto;
+  padding: 18px 22px;
+  background: rgba(131, 216, 208, 0.16);
+  border: 1px solid rgba(15, 159, 166, 0.18);
+  border-radius: 20px;
+}
+
+.pull-quote p {
+  color: var(--lagoon-deep);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(19px, 3vw, 24px);
+  font-style: italic;
+}
+
+.benefits-grid,
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+  justify-content: center;
+}
+
+.benefit-card,
+.value-card {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding: 22px 16px;
+  border-radius: 22px;
+  text-align: center;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.benefit-card:hover,
+.value-card:hover {
+  border-color: rgba(255, 127, 102, 0.42);
+  box-shadow: 0 18px 48px rgba(18, 78, 92, 0.12);
+  transform: translateY(-4px);
+}
+
+.benefit-icon {
+  display: inline-grid;
+  place-items: center;
+  min-width: 54px;
+  height: 34px;
+  margin-bottom: 14px;
+  padding: 0 12px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--lagoon), var(--aqua));
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.benefit-card:nth-child(even) .benefit-icon {
+  background: linear-gradient(135deg, var(--coral), var(--coral-deep));
+}
+
+.benefit-card h4,
+.value-card h4 {
+  margin: 0 0 8px;
+  color: var(--sea-ink);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.benefit-card p,
+.value-card p {
+  color: var(--sea-muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.timeline-track {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(120px, 1fr));
+  gap: 12px;
+  width: min(100%, 1040px);
+  margin: 24px auto 0;
+  justify-content: center;
+}
+
+.timeline-item {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 18px 12px;
+  background: rgba(248, 254, 252, 0.72);
+  border: 1px solid var(--sea-line);
+  border-radius: 22px;
+}
+
+.tl-dot {
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  height: 32px;
+  padding: 0 10px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--lagoon), var(--coral));
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tl-year {
+  margin: 0;
+  color: var(--lagoon-deep);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.tl-label {
+  margin: 0;
+  color: var(--sea-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.about-footer {
+  width: calc(100% + clamp(36px, 8vw, 96px));
+  margin-inline: calc(-1 * clamp(18px, 4vw, 48px));
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(131, 216, 208, 0.14), transparent 32%),
+    linear-gradient(180deg, #074d5a 0%, #082f3e 100%);
+  color: rgba(248, 254, 252, 0.74);
+  text-align: center;
+}
+
+.footer-watermark {
+  position: absolute;
+  right: -20px;
+  bottom: -22px;
+  color: rgba(248, 254, 252, 0.045);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(72px, 14vw, 160px);
+  font-weight: 600;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.footer-accent-bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px clamp(22px, 5vw, 64px);
+  border-bottom: 1px solid rgba(131, 216, 208, 0.2);
+}
+
+.fab-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(131, 216, 208, 0.5));
+}
+
+.fab-line:last-child {
+  background: linear-gradient(90deg, rgba(131, 216, 208, 0.5), transparent);
+}
+
+.footer-accent-bar span,
+.footer-col h5,
+.contact-label,
+.footer-brand-tagline,
+.footer-motto {
+  color: #b9fff6;
+}
+
+.footer-accent-bar span,
+.footer-col h5,
+.contact-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.footer-body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(260px, 1.25fr) repeat(3, minmax(160px, 0.7fr));
+  gap: clamp(24px, 4vw, 46px);
+  padding: clamp(34px, 5vw, 52px) clamp(22px, 5vw, 64px);
+  justify-items: center;
+  text-align: center;
+}
+
+.footer-brand,
+.footer-col {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  width: 100%;
+  max-width: 320px;
+}
+
+.footer-brand-logo {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 14px;
+  border-radius: 16px;
+  background: url('/OIP-removebg-preview.png') center / cover;
+  box-shadow: 0 0 0 1px rgba(185, 255, 246, 0.2);
+}
+
+.footer-brand-name {
+  margin: 0;
+  color: #f8fefc;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.footer-brand-tagline,
+.footer-brand-desc,
+.footer-newsletter-note,
+.footer-col a,
+.contact-value,
+.footer-bottom p {
+  font-size: 12px;
+}
+
+.footer-brand-desc,
+.footer-newsletter-note,
+.footer-col a,
+.contact-value,
+.footer-bottom p {
+  color: rgba(248, 254, 252, 0.68);
+  line-height: 1.7;
+  text-align: center;
+}
+
+.footer-awards,
+.social-row {
+  justify-content: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.award-badge {
+  padding: 6px 10px;
+  color: #b9fff6;
+  border: 1px solid rgba(131, 216, 208, 0.3);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.footer-col ul {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-col a,
+.social-icon {
+  text-decoration: none;
+}
+
+.social-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: rgba(248, 254, 252, 0.78);
+  border: 1px solid rgba(131, 216, 208, 0.3);
+  border-radius: 50%;
+}
+
+.newsletter-box {
+  display: flex;
+  justify-content: center;
+  width: min(100%, 280px);
+  margin-top: 12px;
+}
+
+.newsletter-box input {
+  min-width: 0;
+  flex: 1;
+  height: 38px;
+  padding: 0 12px;
+  color: #f8fefc;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(131, 216, 208, 0.28);
+  border-right: 0;
+  border-radius: 999px 0 0 999px;
+  outline: 0;
+  font: inherit;
+  font-size: 12px;
+}
+
+.newsletter-box button {
+  padding: 0 15px;
+  color: #082f3e;
+  background: #b9fff6;
+  border: 1px solid #b9fff6;
+  border-radius: 0 999px 999px 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.footer-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 18px clamp(22px, 5vw, 64px);
+  border-top: 1px solid rgba(131, 216, 208, 0.2);
+  text-align: center;
+}
+
+.footer-bottom-center {
+  display: flex;
+  gap: 6px;
+}
+
+.footer-bottom-center span {
+  width: 5px;
+  height: 5px;
+  background: #b9fff6;
+  border-radius: 50%;
+  opacity: 0.68;
+}
+
+.footer-motto {
+  font-style: italic;
+}
+
+@media (max-width: 1024px) {
+  .stats-grid,
+  .benefits-grid,
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .timeline-track,
+  .footer-body {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-shell {
+    padding-top: 126px;
+  }
+
+  .about-page-wrap {
+    padding-inline: 16px;
+  }
+
+  .stats-grid,
+  .benefits-grid,
+  .values-grid,
+  .timeline-track,
+  .footer-body {
+    grid-template-columns: 1fr;
+  }
+
+  .content-section {
+    border-radius: 22px;
+    padding: 24px 18px;
+  }
+
+  .footer-accent-bar span {
+    letter-spacing: 0.12em;
+    text-align: center;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Defensive overrides: shared auth CSS also defines `.page` as a two-column grid. */
+.page.about-shell {
+  display: block !important;
+  grid-template-columns: none !important;
+  justify-content: initial !important;
+  align-items: initial !important;
+  gap: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100dvh;
+  padding-top: 66px;
+  padding-inline: 0 !important;
+  margin: 0 !important;
+  overflow-x: hidden;
+  background:
+    linear-gradient(rgba(2, 23, 29, 0.7), rgba(2, 23, 29, 0.62)),
+    url('/house-landscape-pool-relaxation-garden.jpg') center / cover fixed !important;
+}
+
+.page.about-shell .about-page-wrap {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center !important;
+  justify-content: flex-start;
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: auto !important;
+  text-align: center;
+}
+
+.page.about-shell .about-hero,
+.page.about-shell .about-stats-section,
+.page.about-shell .about-main-content,
+.page.about-shell .about-timeline {
+  display: block;
+  width: min(100%, 1120px) !important;
+  margin-inline: auto !important;
+  text-align: center !important;
+}
+
+.page.about-shell .hero-content,
+.page.about-shell .content-wrapper,
+.page.about-shell .stats-grid,
+.page.about-shell .timeline-track {
+  margin-inline: auto !important;
+}
+
+.page.about-shell .hero-content {
+  width: min(100%, 780px);
+  align-items: center !important;
+}
+
+.page.about-shell .about-main-title,
+.page.about-shell .about-main-subtitle,
+.page.about-shell .about-main-desc,
+.page.about-shell .section-label,
+.page.about-shell .content-section,
+.page.about-shell .timeline-item {
+  text-align: center !important;
+}
+
+@media (max-width: 640px) {
+  .page.about-shell {
+    padding-top: 126px;
+  }
+}
